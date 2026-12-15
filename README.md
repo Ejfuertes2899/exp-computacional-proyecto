@@ -12,7 +12,7 @@ Determinar si **PCEN con mediana móvil** presenta un menor deterioro del error 
 2. **Ajuste con Optuna.** Se realizaron **25 ensayos**. En cada ensayo se entrenó una red para cada variante de PCEN. Se eligió la configuración con el menor Brier promedio de ambas redes en validación. En la ejecución de referencia se seleccionó el **ensayo 22**.
 3. **Entrenamiento final.** Se entrenaron desde cero tres redes convolucionales con la misma arquitectura, una para Log-Mel, otra para PCEN estándar y otra para PCEN con mediana móvil.
 4. **Evaluación de campo.** Se evaluaron **739 fragmentos de 66 grabaciones en 9 sitios**. De ellos, **212** tenían al menos un ave anotada. Cada modelo recibió los mismos fragmentos originales y las mismas copias con ruido rosa añadido a una relación señal-ruido de **+10 dB**.
-5. **Comparación por sitio.** Se calculó cuánto cambió el Brier de cada método al añadir ruido. Se aplicó una **prueba de signos unilateral** para evaluar si la mediana móvil presentaba menor deterioro que PCEN estándar en más de la mitad de los sitios sin empate.
+5. **Comparación por sitio.** Para cada método se calculó cuánto cambió el Brier al añadir ruido. Se aplicó una **prueba de signos unilateral** para evaluar si la mediana móvil presentaba menor deterioro que PCEN estándar en más de la mitad de los sitios sin empate.
 
 ## Resultados principales
 
@@ -30,13 +30,13 @@ Con ruido rosa, la mediana móvil obtuvo el menor Brier y el mayor ROC-AUC entre
 
 ## Estructura del repositorio
 
-El cuaderno final organiza la ejecución del experimento. Las funciones que utiliza están en `src/`.
+El cuaderno final configura y ejecuta el experimento. Para hacerlo, importa las funciones de `src/`.
 
 | Ruta | Contenido |
 |---|---|
 | `notebooks/01_PoC_preliminar.ipynb` | Prueba de concepto preliminar. |
 | `notebooks/02_experimentos_hipotesis.ipynb` | Experimentos y avance de la evaluación de la hipótesis. |
-| `notebooks/03_prototipo_final.ipynb` | Cuaderno que configura el experimento, importa los módulos de `src/` y ejecuta el prototipo. |
+| `notebooks/03_prototipo_final.ipynb` | Cuaderno final con el clonado automático y la ejecución del experimento. |
 | `src/__init__.py` | Funciones comunes para leer y guardar archivos CSV. |
 | `src/data_loader.py` | Carga las grabaciones y anotaciones, prepara los fragmentos y organiza los conjuntos de datos. |
 | `src/models.py` | Prepara las representaciones del audio, ajusta los hiperparámetros, entrena los modelos y genera predicciones. |
@@ -47,22 +47,15 @@ El cuaderno final organiza la ejecución del experimento. Las funciones que util
 
 ## Cómo ejecutar el prototipo en Google Colab
 
-1. Abre `notebooks/03_prototipo_final.ipynb` en Google Colab y selecciona una **GPU T4** si está disponible.
-2. Si el repositorio aún no está clonado en la sesión, añade una celda al inicio y ejecuta este comando. Cambia `TU_USUARIO` por tu nombre de usuario en GitHub.
-
-   ```python
-   !git clone https://github.com/TU_USUARIO/exp-computacional-proyecto.git /content/exp-computacional-proyecto
-   ```
-
-   Esto copia el repositorio a `/content/exp-computacional-proyecto` para que el cuaderno encuentre la carpeta `src/`.
-
-3. Carga `BirdCLEF_2026_datos_Entrega_4.zip` en Colab o comprueba que el enlace configurado en `URL_DATOS` esté accesible. El cuaderno busca primero el archivo indicado en `RUTA_DATOS`.
-4. Ejecuta las celdas en orden. Para realizar el experimento completo con Optuna, usa `PRUEBA_RAPIDA = False` y `REAJUSTAR_OPTUNA = True`.
-5. Al finalizar, abre la carpeta `results` en el panel **Archivos** de Colab y descarga `entrega_4_pcen_confirmacion_resultados.zip`.
+1. Abre el [cuaderno final en Google Colab](https://colab.research.google.com/github/Ejfuertes2899/exp-computacional-proyecto/blob/main/notebooks/03_prototipo_final.ipynb) y selecciona una **GPU T4** si está disponible.
+2. Carga `BirdCLEF_2026_datos_Entrega_4.zip` en Colab o comprueba que el enlace configurado en `URL_DATOS` esté accesible. El cuaderno busca primero el archivo indicado en `RUTA_DATOS`.
+3. Para ejecutar el experimento completo con Optuna, usa `PRUEBA_RAPIDA = False` y `REAJUSTAR_OPTUNA = True`. Luego selecciona **Ejecutar todo**.
+4. La primera celda clona automáticamente la rama `main` del repositorio en `/content/exp-computacional-proyecto` cuando necesita la copia. Si ya encuentra allí los módulos de `src/`, utiliza esa copia. Para clonar en una sesión nueva, Colab debe tener acceso al repositorio de GitHub.
+5. Al finalizar, abre la carpeta `results` del panel **Archivos** de Colab y descarga `entrega_4_pcen_confirmacion_resultados.zip`.
 
 ## Archivos CSV generados
 
-**`diagnostico_campo.csv` es el resumen de métricas del proyecto (`metrics summary`)**. El cuaderno genera ese archivo con el Brier y el ROC-AUC de cada método, tanto para el audio original como para el audio con ruido rosa.
+**`diagnostico_campo.csv` es el resumen de métricas del proyecto (`metrics summary`)**. El cuaderno lo genera con ese nombre y registra el Brier y el ROC-AUC de cada método con audio original y con ruido rosa.
 
 | Archivo | Qué contiene |
 |---|---|
@@ -73,7 +66,7 @@ El cuaderno final organiza la ejecución del experimento. Las funciones que util
 | `predicciones_por_fragmento.csv` | Probabilidades predichas para cada fragmento de campo, con audio original y con ruido rosa. |
 | `snr_por_fragmento.csv` | Relación señal-ruido medida en cada fragmento de campo. |
 | `brier_por_sitio.csv` | Brier original, Brier con ruido y cambio del error para cada método y sitio. |
-| `prueba_signos_por_sitio.csv` | Comparación de las dos variantes de PCEN y resultado en cada sitio. |
+| `prueba_signos_por_sitio.csv` | Comparación de las dos variantes de PCEN y resultado de cada sitio. |
 
 Los CSV se guardan en **UTF-8 con BOM** para conservar las tildes al abrirlos en Excel. El ZIP también incluye `configuracion_elegida.json`, `resumen_hipotesis.json` y el gráfico `deterioro_por_sitio.png`.
 
