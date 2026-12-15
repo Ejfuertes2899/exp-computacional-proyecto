@@ -68,7 +68,6 @@ El cuaderno final configura y ejecuta el experimento. Para hacerlo, importa las 
 | `brier_por_sitio.csv` | Brier original, Brier con ruido y cambio del error para cada método y sitio. |
 | `prueba_signos_por_sitio.csv` | Comparación de las dos variantes de PCEN y resultado de cada sitio. |
 
-Los CSV se guardan en **UTF-8 con BOM** para conservar las tildes al abrirlos en Excel. El ZIP también incluye `configuracion_elegida.json`, `resumen_hipotesis.json` y el gráfico `deterioro_por_sitio.png`.
 
 ## Referencias
 
