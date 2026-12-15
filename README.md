@@ -14,7 +14,7 @@ Se planteó comparar los tres métodos con la misma arquitectura de red. La hip�
 
 En `01_PoC_preliminar.ipynb` se probó el flujo con **80 grabaciones**. Se obtuvieron **64 fragmentos para entrenamiento** y **16 para validación**. Se prepararon las tres representaciones del audio y se entrenó una red por método durante **tres épocas**.
 
-Cada modelo evaluó los mismos fragmentos de validación con audio original y con ruido rosa añadido a **+10 dB**. El Brier de ambas condiciones y su diferencia se guardaron en un archivo temporal de `metrics_summary.csv`.
+Cada modelo evaluó los mismos fragmentos de validación con audio original y con ruido rosa añadido a **+10 dB**. El Brier de ambas condiciones y su diferencia se guardaron en `metrics_summary.csv`.
 
 ### Entrega 3 · Experimentos e hipótesis
 
@@ -66,8 +66,11 @@ El cuaderno final utiliza los módulos de `src/` y genera un ZIP con las tablas 
 | `snr_por_fragmento.csv` | Relación señal-ruido medida en cada fragmento de campo. |
 | `brier_por_sitio.csv` | Error de Brier en ambas condiciones y cambio del error por sitio y método. |
 | `prueba_signos_por_sitio.csv` | Resultado de la comparación de las dos variantes de PCEN en cada sitio. |
+| `configuracion_elegida.json` | Hiperparámetros seleccionados para el entrenamiento final. Si se ejecuta Optuna, incluye el número del ensayo elegido y su Brier promedio de validación. |
+| `resumen_hipotesis.json` | Resumen de la prueba de signos con el número de sitios, las victorias de cada variante, los empates y el valor p unilateral. |
+| `deterioro_por_sitio.png` | Gráfico de la diferencia de deterioro del Brier entre PCEN estándar y PCEN con mediana móvil en cada sitio. |
 
-El ZIP también incluye `configuracion_elegida.json`, `resumen_hipotesis.json` y el gráfico `deterioro_por_sitio.png`. 
+
 
 ## Referencias
 
