@@ -47,7 +47,7 @@ El cuaderno final configura y ejecuta el experimento. Para hacerlo, importa las 
 
 ## Cómo ejecutar el prototipo en Google Colab
 
-1. Abre el [cuaderno final en Google Colab](https://colab.research.google.com/github/Ejfuertes2899/exp-computacional-proyecto/blob/main/notebooks/03_prototipo_final.ipynb) y selecciona una **GPU T4** si está disponible.
+1. Abre el [cuaderno final en Google Colab](https://colab.research.google.com/github/Ejfuertes2899/exp-computacional-proyecto/blob/main/notebooks/03_prototipo_final.ipynb) y selecciona **GPU T4** la cúal si se encuentra disponible.
 2. Carga `BirdCLEF_2026_datos_Entrega_4.zip` en Colab o comprueba que el enlace configurado en `URL_DATOS` esté accesible. El cuaderno busca primero el archivo indicado en `RUTA_DATOS`.
 3. Para ejecutar el experimento completo con Optuna, usa `PRUEBA_RAPIDA = False` y `REAJUSTAR_OPTUNA = True`. Luego selecciona **Ejecutar todo**.
 4. La primera celda clona automáticamente la rama `main` del repositorio en `/content/exp-computacional-proyecto` cuando necesita la copia. Si ya encuentra allí los módulos de `src/`, utiliza esa copia. Para clonar en una sesión nueva, Colab debe tener acceso al repositorio de GitHub.
