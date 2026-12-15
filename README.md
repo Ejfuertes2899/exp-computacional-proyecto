@@ -48,7 +48,7 @@ El cuaderno final utiliza los módulos de `src/` y genera un ZIP con las tablas 
 ## Cómo ejecutar el prototipo en Google Colab
 
 1. Abre el [cuaderno final en Google Colab](https://colab.research.google.com/github/Ejfuertes2899/exp-computacional-proyecto/blob/main/notebooks/03_prototipo_final.ipynb). Inicia sesión con tu cuenta de Google y selecciona una **GPU T4** si está disponible.
-2. Comprueba que el enlace configurado en `URL_DATOS` esté accesible. Si vas a cargar los datos manualmente, sube `BirdCLEF_2026_datos_Entrega_4.zip` al panel **Archivos** de Colab.
+2. Comprueba que el enlace configurado en `URL_DATOS` esté accesible.
 3. Para la ejecución completa, usa `PRUEBA_RAPIDA = False` y `REAJUSTAR_OPTUNA = True`. Pulsa **Ejecutar todo**. La primera celda clona el repositorio en `/content/exp-computacional-proyecto` cuando necesita una copia para importar los módulos de `src/`.
 4. Al finalizar, descarga `entrega_4_pcen_confirmacion_resultados.zip` desde la carpeta `results` del panel **Archivos**.
 
